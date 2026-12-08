@@ -1,5 +1,8 @@
 # csvsql
 
+[![CI](https://github.com/rfc1180/csvsql/actions/workflows/ci.yml/badge.svg)](https://github.com/rfc1180/csvsql/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Query one or more **CSV, TSV, or JSONL** files directly using standard SQLite SQL in a single command.
 
 ## Why
@@ -9,6 +12,10 @@ Joining a `users.csv` with an `orders.tsv` or aggregating a `events.jsonl` log s
 ## Install
 
 ```bash
+# Try instantly without installing (requires uv)
+uvx --from git+https://github.com/rfc1180/csvsql.git csvsql --help
+
+# Or install permanently
 pip install git+https://github.com/rfc1180/csvsql.git@v0.1.0
 ```
 
@@ -46,6 +53,11 @@ csvsql sales.csv -q "SELECT * FROM sales WHERE amount > 100" --csv > big_sales.c
 | `--csv` | Output query results as CSV |
 | `--json` | Output query results (or `--schema`) as JSON |
 | `--version` | Print installed version |
+
+## Related
+
+- [csvlint](https://github.com/rfc1180/csvlint) — streaming CSV/TSV auditor, schema/type-drift detector & normalizer
+- [sqlitediff](https://github.com/rfc1180/sqlitediff) — SQLite schema/data diff & SQL migration generator
 
 ## License
 
